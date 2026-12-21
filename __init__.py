@@ -324,7 +324,7 @@ def _separate_processing(initial_data: bytes, image_info: ImageInfo, convert_to:
 
 @monkey.patch(CoverArtImageProcessing, CoverArtImageProcessing._run_processors_queue)
 @handle_processing_exceptions
-def _monkey_CoverArtImageProcessing_run_processors_queue(  # ruff: ignore[too-many-positional-arguments]
+def _monkey_CoverArtImageProcessing_run_processors_queue(  # ruff: ignore[too-many-positional-parameters]
     wrapped: Callable[
         [
             CoverArtImageProcessing,
@@ -342,8 +342,8 @@ def _monkey_CoverArtImageProcessing_run_processors_queue(  # ruff: ignore[too-ma
     coverartimage: CoverArtImage,
     initial_data: bytes,
     start_time: int | float,  # ruff: ignore[redundant-numeric-union] follows definition in CoverArtImageProcessing
-    save_images_to_tags: bool,  # ruff: ignore[boolean-type-hint-positional-argument]
-    save_images_to_files: bool,  # ruff: ignore[boolean-type-hint-positional-argument]
+    save_images_to_tags: bool,  # ruff: ignore[boolean-annotated-positional-parameter]
+    save_images_to_files: bool,  # ruff: ignore[boolean-annotated-positional-parameter]
     image: ProcessingImage,
     target: ImageProcessor.Target,
 ) -> None:
@@ -403,7 +403,7 @@ def _monkey_CoverArtImageProcessing_run_processors_queue(  # ruff: ignore[too-ma
 
 
 @monkey.patch(CoverArtImageProcessing, CoverArtImageProcessing.run_image_processors)
-def _monkey_CoverArtImageProcessing_run_image_processors(  # ruff: ignore[too-many-positional-arguments]
+def _monkey_CoverArtImageProcessing_run_image_processors(  # ruff: ignore[too-many-positional-parameters]
     wrapped: Callable[
         [CoverArtImageProcessing, CoverArtImage, bytes, ImageInfo, Callable[[CoverArtImage, Exception | None], None]],
         None,
@@ -422,7 +422,7 @@ def _monkey_CoverArtImageProcessing_run_image_processors(  # ruff: ignore[too-ma
         wrapped(self, coverartimage, initial_data, image_info, callback)
         return
 
-    def next_func(result=None, error=None) -> None:  # ruff: ignore[missing-type-function-argument, unused-function-argument]
+    def next_func(result=None, error=None) -> None:  # ruff: ignore[unannotated-parameter, unused-function-parameter]
         callback(coverartimage, error)
 
     if coverartimage.can_be_processed:
